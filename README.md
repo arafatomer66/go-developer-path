@@ -14,8 +14,8 @@
 **Everything a developer needs to learn Go — from zero to production-ready.**
 
 [![Go Version](https://img.shields.io/badge/Go-1.22+-00ADD8?style=flat-square&logo=go&logoColor=white)](https://go.dev)
-[![Topics](https://img.shields.io/badge/Topics-76-6F42C1?style=flat-square)](.)
-[![Categories](https://img.shields.io/badge/Categories-15-0075CA?style=flat-square)](.)
+[![Topics](https://img.shields.io/badge/Topics-95-6F42C1?style=flat-square)](.)
+[![Categories](https://img.shields.io/badge/Categories-17-0075CA?style=flat-square)](.)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
 *Real code. Real pitfalls. Real interview questions.*
@@ -46,6 +46,7 @@ Every topic includes:
   07 · Std Library     →   08 · Testing          →   14 · Advanced Topics
                            12 · Web              →   11 · Patterns
                            13 · Database         →   15 · Deployment
+                           17 · CLI              →   16 · Modern Go (1.21–1.24)
 ```
 
 ---
@@ -97,8 +98,8 @@ Every topic includes:
 <td><strong>05</strong></td>
 <td><a href="./05-concurrency/">Concurrency</a></td>
 <td>🔴 Intermediate–Adv</td>
-<td>7</td>
-<td>Goroutines, channels, select, sync primitives, context, atomic, patterns</td>
+<td>8</td>
+<td>Goroutines, channels, select, sync primitives, sync.Cond, context, atomic, patterns</td>
 </tr>
 
 <tr>
@@ -113,8 +114,8 @@ Every topic includes:
 <td><strong>07</strong></td>
 <td><a href="./07-standard-library/">Standard Library</a></td>
 <td>🟢 All Levels</td>
-<td>9</td>
-<td>fmt, os/io, strings, time, net/http, JSON, database/sql, regexp, slog</td>
+<td>18</td>
+<td>fmt, os/io, strings, time, net/http, JSON, database/sql, regexp, slog, template, os/exec, sort/slices/maps, flag, crypto, net/url, csv/xml, math/rand, bufio</td>
 </tr>
 
 <tr>
@@ -145,8 +146,8 @@ Every topic includes:
 <td><strong>11</strong></td>
 <td><a href="./11-patterns/">Patterns</a></td>
 <td>🔴 Intermediate–Adv</td>
-<td>6</td>
-<td>Functional options, middleware, worker pool, pipeline, fan-out, DI</td>
+<td>9</td>
+<td>Functional options, middleware, worker pool, pipeline, fan-out, DI, rate limiting, config management, observability</td>
 </tr>
 
 <tr>
@@ -169,8 +170,8 @@ Every topic includes:
 <td><strong>14</strong></td>
 <td><a href="./14-advanced-topics/">Advanced Topics</a></td>
 <td>🔴 Advanced</td>
-<td>6</td>
-<td>Reflection, unsafe, go:embed, CGO, plugins, memory model</td>
+<td>7</td>
+<td>Reflection, unsafe, go:embed, CGO, plugins, memory model, runtime package</td>
 </tr>
 
 <tr>
@@ -181,9 +182,26 @@ Every topic includes:
 <td>Cross-compilation, Docker, build flags, static binaries</td>
 </tr>
 
+
+<tr>
+<td><strong>16</strong></td>
+<td><a href="./16-modern-go/">Modern Go</a></td>
+<td>🔴 Advanced</td>
+<td>4</td>
+<td>Go 1.21 slices/maps/cmp, Go 1.22 range integers + ServeMux, Go 1.23 iterators, Go 1.24</td>
+</tr>
+
+<tr>
+<td><strong>17</strong></td>
+<td><a href="./17-cli/">CLI Development</a></td>
+<td>🟡 Intermediate</td>
+<td>2</td>
+<td>Cobra framework, CLI patterns (output formatting, progress, exit codes)</td>
+</tr>
+
 </table>
 
-**Total: 76 files · 15 categories · ~13,000 lines**
+**Total: 95 files · 17 categories · ~17,000 lines**
 
 ---
 
@@ -262,6 +280,9 @@ Every file follows this exact structure — consistent across all 76 topics:
 - `database/sql`: parameterized queries, transactions, connection pooling
 - Testing: table-driven tests, subtests, `t.Helper`, `httptest`
 - Build tags, workspace mode, cross-compilation basics
+- CLI tools: `flag` package, Cobra subcommands, output formatting
+- Standard library extras: `text/template`, `os/exec`, `net/url`, `encoding/csv`, `bufio`
+- Signal handling: graceful shutdown with `os/signal`, `SIGINT`/`SIGTERM`
 
 </details>
 
@@ -286,6 +307,18 @@ Every file follows this exact structure — consistent across all 76 topics:
 - Database migrations: golang-migrate, embedded migrations, goose
 - Docker multi-stage builds: scratch/distroless images, 5MB binaries
 - Build flags: `-ldflags`, version injection, `-trimpath`, binary size reduction
+- Rate limiting: token bucket, `golang.org/x/time/rate`, per-client limiters
+- Configuration management: env vars, `godotenv`, Viper, fail-fast validation
+- Observability: Prometheus metrics, health/liveness/readiness endpoints
+- `sync.Cond`: condition variables, bounded queues, broadcast patterns
+- `runtime` package: goroutine count, memory stats, stack traces, `debug.Stack()`
+- `crypto`: SHA-256/HMAC, bcrypt passwords, `crypto/rand` tokens
+- `sort`/`slices`/`maps` packages: classic and Go 1.21+ generic APIs
+- `math`/`math/rand/v2`: numeric operations, secure and non-secure RNG
+- Modern Go 1.21–1.24: built-in `min`/`max`/`clear`, generic type aliases, weak pointers
+- Go 1.22: range over integers, loop variable fix, enhanced `ServeMux`
+- Go 1.23: `iter.Seq` iterators, `range` over functions, lazy sequences
+- Cobra CLI framework: subcommands, flags, shell completion, hooks
 
 </details>
 
